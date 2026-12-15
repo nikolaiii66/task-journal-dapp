@@ -68,7 +68,7 @@
 3. Журнал: статусы адреса по задачам и лента событий `TaskStatusChanged`
    (`docs/screenshots/03-journal-read-and-events.jpg`).
 
-Ссылка на репозиторий: [URL репозитория]
+Ссылка на репозиторий: https://github.com/nikolaiii66/task-journal-dapp
 
 ## 6. Заключение
 

@@ -73,4 +73,4 @@ yarn start      # терминал 3: фронтенд на http://localhost:300
 | Создание задачи не владельцем | ![](docs/screenshots/02-create-task-require-error.jpg) |
 | Журнал: статусы и события | ![](docs/screenshots/03-journal-read-and-events.jpg) |
 
-Материалы для отчёта: [`docs/report-outline.md`](docs/report-outline.md).
+Репозиторий: https://github.com/nikolaiii66/task-journal-dapp · Материалы для отчёта: [`docs/report-outline.md`](docs/report-outline.md).
