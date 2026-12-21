@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Отчёт — Журнал выполнения задач</title>
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 15mm 20mm 30mm;
+    @bottom-center { content: counter(page); font-family: "Times New Roman", serif; font-size: 12pt; }
+  }
+  @page :first { @bottom-center { content: none; } }
+
+  html { font-family: "Times New Roman", serif; font-size: 14pt; color: #000; }
+  body { margin: 0; line-height: 1.5; hyphens: auto; }
+  p { margin: 0; text-indent: 1.25cm; text-align: justify; }
+  .no-indent { text-indent: 0; }
+  code { font-family: "Courier New", monospace; font-size: 12pt; hyphens: none; }
+
+  h1, h2 { font-size: 14pt; font-weight: bold; margin: 0; break-after: avoid; }
+  h1 { break-before: page; margin-bottom: 12pt; text-indent: 1.25cm; }
+  h1.center { text-align: center; text-indent: 0; text-transform: uppercase; }
+  h2 { margin: 12pt 0 6pt; text-indent: 1.25cm; }
+
+  ul.dash { margin: 0; padding: 0; list-style: none; }
+  ul.dash li { text-indent: 1.25cm; text-align: justify; }
+  ul.dash li::before { content: "– "; }
+  ol.num { margin: 0; padding: 0; list-style: none; counter-reset: n; }
+  ol.num li { text-indent: 1.25cm; text-align: justify; counter-increment: n; }
+  ol.num li::before { content: counter(n) ") "; }
+
+  table.t { width: 100%; border-collapse: collapse; font-size: 12pt; line-height: 1.15; margin: 0 0 12pt; }
+  table.t th, table.t td { border: 1px solid #000; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+  table.t th { font-weight: bold; text-align: center; }
+  table.t code { font-size: 11pt; }
+  .tcap { text-indent: 0; text-align: left; margin-top: 6pt; break-after: avoid; }
+  tr { break-inside: avoid; }
+
+  figure { margin: 12pt 0; text-align: center; break-inside: avoid; }
+  figure img { width: 7.6cm; border: 1px solid #999; }
+  figcaption { text-align: center; margin-top: 6pt; }
+
+  pre { hyphens: none; font-family: "Courier New", monospace; font-size: 10pt; line-height: 1.2; white-space: pre-wrap;
+        margin: 6pt 0 12pt; padding: 6pt; border: 1px solid #999; text-align: left; }
+  pre.listing { font-size: 9.5pt; border: none; padding: 0; }
+
+  /* Титульный лист */
+  .title { hyphens: none; height: 257mm; display: flex; flex-direction: column; line-height: 1.3; }
+  .title .top { text-align: center; }
+  .title .mid { margin-top: 48mm; text-align: center; }
+  .title .mid .big { font-size: 16pt; font-weight: bold; letter-spacing: 1pt; }
+  .title .people { margin-top: 36mm; margin-left: 85mm; }
+  .title .people p { text-indent: 0; text-align: left; }
+  .title .bottom { margin-top: auto; text-align: center; }
+
+  /* Содержание */
+  .toc { margin: 0; padding: 0; list-style: none; }
+  .toc li { display: flex; align-items: baseline; }
+  .toc li .name { white-space: nowrap; }
+  .toc li.sub .name { padding-left: 1.25cm; }
+  .toc li .dots { flex: 1; border-bottom: 1px dotted #000; margin: 0 4pt; transform: translateY(-4pt); }
+
+  .diagram { margin: 12pt auto; display: block; }
+</style>
+</head>
+<body>
+
+<!-- ================= ТИТУЛЬНЫЙ ЛИСТ ================= -->
+<section class="title">
+  <div class="top">
+    Министерство науки и высшего образования Российской Федерации<br>
+    Федеральное государственное автономное образовательное учреждение<br>
+    высшего образования<br>
+    «Уральский федеральный университет<br>
+    имени первого Президента России Б. Н. Ельцина»
+  </div>
+  <div class="mid">
+    <div class="big">ОТЧЁТ</div>
+    о практической работе<br><br>
+    <b>Децентрализованное приложение<br>«Журнал выполнения задач»</b>
+  </div>
+  <div class="people">
+    <p>Выполнил:</p>
+    <p>студент группы РИ-430934</p>
+    <p>Коноплянников Н. Д. ____________</p>
+    <p>&nbsp;</p>
+    <p>Проверил:</p>
+    <p>________________________</p>
+  </div>
+  <div class="bottom">Екатеринбург 2026</div>
+</section>
+
+<!-- ================= СОДЕРЖАНИЕ ================= -->
+<h1 class="center">Содержание</h1>
+<ul class="toc">
+{{TOC}}
+</ul>
+
+<!-- ================= ВВЕДЕНИЕ ================= -->
+<h1 class="center" id="intro">Введение</h1>
+<p>Учёт выполнения задач — типичная задача регистрации данных: участники отмечают, выполнили ли они
+порученную работу, а руководитель видит сводную картину. В обычной информационной системе такие отметки хранятся
+в базе данных, которой управляет одна сторона, и участники вынуждены доверять ей: запись можно незаметно
+изменить или удалить. Блокчейн позволяет хранить отметки так, что каждую из них может поставить только сам
+участник, а история изменений остаётся открытой и неизменяемой.</p>
+<p>Цель работы — разработать децентрализованное приложение (DApp) «Журнал выполнения задач», в котором
+владелец журнала создаёт задачи, а любой участник отмечает по каждой задаче свой статус: «выполнил» или
+«не выполнил».</p>
+<p>Для достижения цели решались следующие задачи:</p>
+<ul class="dash">
+  <li>разработать смарт-контракт на языке Solidity с функциями чтения и записи, событием и проверками
+    <code>require</code>;</li>
+  <li>покрыть контракт автоматическими тестами в Hardhat;</li>
+  <li>реализовать веб-интерфейс на Scaffold-ETH 2 с подключением кошелька MetaMask и отображением статусов
+    транзакций;</li>
+  <li>провести ручное тестирование приложения и зафиксировать результаты.</li>
+</ul>
+<p>Исходный код приложения опубликован в репозитории
+<code>https://github.com/nikolaiii66/task-journal-dapp</code>.</p>
+
+<!-- ================= 1 ================= -->
+<h1 id="s1">1 Постановка задачи</h1>
+<h2 id="s1-1">1.1 Предметная область и роли</h2>
+<p>Тема работы относится к разделу «Учёт и регистрация данных» (вариант 2 — журнал выполнения задач). В системе
+выделены две роли:</p>
+<ul class="dash">
+  <li><b>владелец журнала</b> — адрес, развернувший контракт; только он может создавать задачи;</li>
+  <li><b>участник</b> — любой адрес сети; он отмечает по задаче свой статус и может изменить отметку позже.</li>
+</ul>
+<p>У каждого адреса по каждой задаче хранится не более одной отметки. По задаче ведутся счётчики: сколько
+адресов отметили «выполнил» и сколько — «не выполнил».</p>
+
+<h2 id="s1-2">1.2 Требования к приложению</h2>
+<p>Требования курса и способ их выполнения приведены в таблице 1.</p>
+<p class="tcap">Таблица 1 – Требования и их реализация</p>
+<table class="t">
+  <tr><th style="width:38%">Требование</th><th>Реализация</th></tr>
+  <tr><td>Функции чтения (view)</td><td><code>getTask</code>, <code>getTaskCount</code>, <code>getStatus</code>, <code>owner</code></td></tr>
+  <tr><td>Функции записи</td><td><code>createTask</code>, <code>setTaskStatus</code></td></tr>
+  <tr><td>Событие</td><td><code>TaskStatusChanged</code>, дополнительно <code>TaskCreated</code></td></tr>
+  <tr><td>Проверки <code>require</code></td><td>создавать задачи может только владелец; задача должна существовать; название не пустое; владелец не нулевой адрес</td></tr>
+  <tr><td>Тесты</td><td>3 теста Hardhat: запись, событие, <code>require</code></td></tr>
+  <tr><td>Фронтенд</td><td>Scaffold-ETH 2 (Next.js), страницы «Журнал» и «Отметить»</td></tr>
+  <tr><td>Кошелёк</td><td>MetaMask через кнопку Connect Wallet (RainbowKit)</td></tr>
+  <tr><td>Статусы транзакций</td><td>подтверждение в кошельке → ожидание блока → успех с хешем или ошибка с причиной</td></tr>
+</table>
+
+<!-- ================= 2 ================= -->
+<h1 id="s2">2 Проектирование и реализация</h1>
+<h2 id="s2-1">2.1 Архитектура</h2>
+<p>Приложение состоит из смарт-контракта <code>TaskJournal</code>, развёрнутого в локальной сети Hardhat,
+и веб-интерфейса на Next.js. Интерфейс читает данные контракта напрямую через RPC-узел, а транзакции записи
+подписывает пользователь в MetaMask. Изменения статусов контракт публикует в виде событий, которые интерфейс
+отображает в ленте. Схема взаимодействия приведена на рисунке 1.</p>
+<figure>
+<svg class="diagram" width="600" height="240" viewBox="0 0 600 240" font-family="Times New Roman" font-size="13">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <rect x="10" y="10" width="150" height="60" fill="none" stroke="#000"/>
+  <text x="85" y="35" text-anchor="middle">Пользователь</text><text x="85" y="53" text-anchor="middle">(браузер)</text>
+  <rect x="10" y="170" width="150" height="60" fill="none" stroke="#000"/>
+  <text x="85" y="195" text-anchor="middle">MetaMask</text><text x="85" y="213" text-anchor="middle">(подпись транзакций)</text>
+  <rect x="210" y="85" width="160" height="70" fill="none" stroke="#000"/>
+  <text x="290" y="110" text-anchor="middle">Веб-интерфейс</text><text x="290" y="128" text-anchor="middle">Next.js + Scaffold-ETH 2</text><text x="290" y="145" text-anchor="middle">(wagmi, viem)</text>
+  <rect x="450" y="85" width="140" height="70" fill="none" stroke="#000"/>
+  <text x="520" y="110" text-anchor="middle">Контракт</text><text x="520" y="128" text-anchor="middle">TaskJournal</text><text x="520" y="145" text-anchor="middle">(Hardhat, 31337)</text>
+  <line x1="160" y1="50" x2="210" y2="95" stroke="#000" marker-end="url(#a)"/>
+  <line x1="210" y1="145" x2="160" y2="185" stroke="#000" marker-end="url(#a)"/>
+  <line x1="370" y1="105" x2="450" y2="105" stroke="#000" marker-end="url(#a)"/>
+  <line x1="450" y1="135" x2="370" y2="135" stroke="#000" marker-end="url(#a)"/>
+  <text x="410" y="98" text-anchor="middle" font-size="11">чтение</text>
+  <text x="410" y="149" text-anchor="middle" font-size="11">события</text>
+  <polyline points="160,215 520,215 520,155" fill="none" stroke="#000" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <text x="340" y="232" text-anchor="middle" font-size="11">подписанная транзакция</text>
+</svg>
+<figcaption>Рисунок 1 – Схема взаимодействия компонентов</figcaption>
+</figure>
+
+<h2 id="s2-2">2.2 Смарт-контракт</h2>
+<p>Контракт <code>TaskJournal</code> написан на Solidity 0.8.30. Задача хранится в структуре <code>Task</code>
+с полями <code>title</code>, <code>exists</code>, <code>doneCount</code> и <code>notDoneCount</code>. Отметки
+участников хранятся в двух отображениях: <code>status[taskId][user]</code> — сам статус и
+<code>hasStatus[taskId][user]</code> — признак того, что адрес уже отмечался. Второе отображение нужно, чтобы
+отличать отметку «не выполнил» (<code>false</code>) от её отсутствия. Владелец задаётся в конструкторе
+и хранится в неизменяемой переменной <code>owner</code>. Функции контракта перечислены в таблице 2.</p>
+<p class="tcap">Таблица 2 – Функции и события контракта TaskJournal</p>
+<table class="t">
+  <tr><th style="width:12%">Тип</th><th style="width:40%">Элемент</th><th>Назначение</th></tr>
+  <tr><td>write</td><td><code>createTask(string title)</code></td><td>создать задачу; доступно только владельцу</td></tr>
+  <tr><td>write</td><td><code>setTaskStatus(uint256 taskId, bool completed)</code></td><td>поставить или изменить свою отметку по задаче</td></tr>
+  <tr><td>view</td><td><code>getTask(uint256 taskId)</code></td><td>название задачи и счётчики отметок</td></tr>
+  <tr><td>view</td><td><code>getTaskCount()</code></td><td>количество задач</td></tr>
+  <tr><td>view</td><td><code>getStatus(uint256 taskId, address user)</code></td><td>пара (отмечался ли адрес, его статус)</td></tr>
+  <tr><td>event</td><td><code>TaskStatusChanged(taskId, user, completed)</code></td><td>генерируется при каждой отметке</td></tr>
+  <tr><td>event</td><td><code>TaskCreated(taskId, title)</code></td><td>генерируется при создании задачи</td></tr>
+</table>
+<p>Проверки доступа вынесены в модификаторы <code>onlyOwner</code> и <code>taskExists</code>, каждый из которых
+содержит <code>require</code> с понятным сообщением об ошибке. При повторной отметке функция
+<code>setTaskStatus</code> сначала вычитает прежнюю отметку из счётчиков, а затем учитывает новую, поэтому
+счётчики не задваиваются:</p>
+<pre>function setTaskStatus(uint256 taskId, bool completed) external taskExists(taskId) {
+    Task storage task = tasks[taskId];
+    if (hasStatus[taskId][msg.sender]) {
+        if (status[taskId][msg.sender]) task.doneCount--;
+        else task.notDoneCount--;
+    }
+    status[taskId][msg.sender] = completed;
+    hasStatus[taskId][msg.sender] = true;
+    if (completed) task.doneCount++;
+    else task.notDoneCount++;
+    emit TaskStatusChanged(taskId, msg.sender, completed);
+}</pre>
+<p>Полный исходный код контракта приведён в приложении А.</p>
+
+<h2 id="s2-3">2.3 Развёртывание</h2>
+<p>Контракт разворачивается в локальной сети Hardhat (идентификатор сети 31337) скриптом
+<code>00_deploy_task_journal.ts</code> из каталога <code>packages/hardhat/deploy</code>; адрес развернувшего аккаунта передаётся в
+конструктор и становится владельцем журнала. После развёртывания Scaffold-ETH 2 автоматически генерирует
+файл <code>deployedContracts.ts</code> с адресом и ABI контракта, которым пользуется интерфейс. Для
+демонстрации добавлена команда <code>yarn seed</code>, создающая три задачи от имени владельца.
+Порядок запуска:</p>
+<pre>yarn install
+yarn chain     # локальная сеть Hardhat
+yarn deploy    # развёртывание TaskJournal
+yarn seed      # демонстрационные задачи
+yarn start     # интерфейс на http://localhost:3000</pre>
+<p>Развёртывание контракта расходует 573 791 единицу газа, размер байт-кода — 2393 байта.</p>
+
+<h2 id="s2-4">2.4 Пользовательский интерфейс</h2>
+<p>Интерфейс построен на шаблоне Scaffold-ETH 2 и содержит две страницы.</p>
+<p>Страница «Журнал» показывает адрес владельца, таблицу задач со счётчиками «выполнили» и «не выполнили» и
+статус выбранного адреса по каждой задаче. По умолчанию выбран адрес подключённого кошелька; в поле «Другой
+адрес» можно указать любой другой. Ниже выводится лента событий <code>TaskStatusChanged</code>. Данные
+читаются хуками <code>useScaffoldReadContract</code> и <code>useScaffoldEventHistory</code> и обновляются
+автоматически.</p>
+<p>Страница «Отметить» содержит выбор задачи с кнопками «Выполнил» и «Не выполнил», а также форму создания
+задачи. Запись выполняется хуком <code>useScaffoldWriteContract</code>. Под каждой формой выводится статус
+транзакции: «Подтвердите транзакцию в MetaMask…», затем «Транзакция отправлена, ждём включения в блок…», затем
+сообщение об успехе с хешем транзакции или об ошибке с причиной отказа, извлечённой из <code>require</code>.
+Перед отправкой Scaffold-ETH 2 симулирует вызов, поэтому заведомо неуспешная транзакция отклоняется ещё до
+открытия окна кошелька.</p>
+<p>Кошелёк подключается кнопкой Connect Wallet. Для работы с MetaMask в нём добавляется сеть с адресом
+<code>http://127.0.0.1:8545</code> и идентификатором 31337; для создания задач импортируется тестовый аккаунт
+владельца. Тестовый ETH для любого аккаунта выдаёт кнопка Faucet.</p>
+
+<!-- ================= 3 ================= -->
+<h1 id="s3">3 Тестирование</h1>
+<h2 id="s3-1">3.1 Автоматические тесты</h2>
+<p>Тесты написаны на TypeScript с использованием Hardhat, Mocha, Chai и ethers.js и находятся в файле
+<code>packages/hardhat/test/TaskJournal.ts</code>. Перед каждым тестом контракт разворачивается заново через
+фикстуру. Состав тестов приведён в таблице 3.</p>
+<p class="tcap">Таблица 3 – Автоматические тесты</p>
+<table class="t">
+  <tr><th style="width:5%">№</th><th style="width:20%">Тест</th><th>Что проверяется</th></tr>
+  <tr><td>1</td><td>write</td><td><code>createTask</code> увеличивает число задач и сохраняет название; <code>setTaskStatus</code> выставляет статус адреса; повторная отметка корректно переносит голос между счётчиками</td></tr>
+  <tr><td>2</td><td>event</td><td><code>createTask</code> генерирует <code>TaskCreated</code>, <code>setTaskStatus</code> — <code>TaskStatusChanged</code> с номером задачи, адресом и статусом</td></tr>
+  <tr><td>3</td><td>require</td><td><code>createTask</code> от не-владельца отклоняется с «caller is not the owner»; отметка по несуществующей задаче — с «task does not exist»</td></tr>
+</table>
+<p>Результат запуска командой <code>yarn test</code>:</p>
+<pre>{{TEST_OUTPUT}}</pre>
+<p>Все три теста пройдены. Расход газа по результатам тестов: <code>createTask</code> — от 96 031 до 140 856,
+<code>setTaskStatus</code> — от 51 511 до 92 775 единиц.</p>
+
+<h2 id="s3-2">3.2 Ручное тестирование</h2>
+<p>Ручное тестирование проводилось в браузере на локальной сети Hardhat после команд <code>yarn deploy</code> и
+<code>yarn seed</code>, от имени аккаунта участника, не являющегося владельцем журнала. Результаты приведены в
+таблице 4; полный чек-лист из 20 сценариев находится в файле <code>docs/manual-tests.md</code> репозитория.</p>
+<p class="tcap" style="break-before: page">Таблица 4 – Результаты ручного тестирования</p>
+<table class="t">
+  <tr><th style="width:5%">№</th><th style="width:30%">Действие</th><th>Ожидаемый результат</th><th style="width:16%">Факт</th></tr>
+  <tr><td>1</td><td>Открыть «Журнал» после <code>yarn seed</code></td><td>3 задачи, счётчики 0/0, статус «нет отметки», указан владелец</td><td style="white-space:nowrap">совпадает</td></tr>
+  <tr><td>2</td><td>Участник отмечает задачу №1 «Не выполнил»</td><td>«Успешно» с хешем транзакции, в журнале счётчик «не выполнили» = 1</td><td style="white-space:nowrap">совпадает</td></tr>
+  <tr><td>3</td><td>Участник отмечает задачу №0 «Выполнил»</td><td>«Успешно» с хешем, уведомление «Transaction completed successfully»</td><td style="white-space:nowrap">совпадает</td></tr>
+  <tr><td>4</td><td>Участник пытается создать задачу</td><td>Ошибка «TaskJournal: caller is not the owner», число задач не меняется</td><td style="white-space:nowrap">совпадает</td></tr>
+  <tr><td>5</td><td>Открыть «Журнал» после отметок</td><td>Статусы «выполнил» и «не выполнил», счётчики 1/0 и 0/1, две записи в ленте событий</td><td style="white-space:nowrap">совпадает</td></tr>
+  <tr><td>6</td><td>Перезагрузить страницу</td><td>Данные сохраняются, так как читаются из контракта</td><td style="white-space:nowrap">совпадает</td></tr>
+</table>
+
+<!-- ================= 4 ================= -->
+<h1 id="s4">4 Результаты</h1>
+<p>На рисунках 2–4 показана работа приложения: отметка выполнения задачи, отказ в создании задачи
+не-владельцу и итоговое состояние журнала.</p>
+<figure>
+  <img src="../screenshots/01-set-status-success.jpg" alt="">
+  <figcaption>Рисунок 2 – Отметка «Выполнил» по задаче №0: транзакция подтверждена, показан её хеш</figcaption>
+</figure>
+<figure>
+  <img src="../screenshots/02-create-task-require-error.jpg" alt="">
+  <figcaption>Рисунок 3 – Попытка создать задачу не владельцем: транзакция отклонена проверкой require</figcaption>
+</figure>
+<figure>
+  <img src="../screenshots/03-journal-read-and-events.jpg" alt="">
+  <figcaption>Рисунок 4 – Журнал: статусы адреса по задачам и лента событий TaskStatusChanged</figcaption>
+</figure>
+
+<!-- ================= ЗАКЛЮЧЕНИЕ ================= -->
+<h1 class="center" id="concl">Заключение</h1>
+<p>В ходе работы разработано децентрализованное приложение «Журнал выполнения задач». Смарт-контракт
+<code>TaskJournal</code> хранит задачи и отметки участников, предоставляет функции чтения и записи, генерирует
+события при каждом изменении и с помощью <code>require</code> не допускает создания задач посторонними и
+отметок по несуществующим задачам. Корректность контракта подтверждена тремя автоматическими тестами.
+Веб-интерфейс на Scaffold-ETH 2 позволяет просматривать журнал, отмечать выполнение задач через кошелёк и
+отслеживать статус каждой транзакции. Все поставленные задачи выполнены.</p>
+<p>Ограничения текущей версии: приложение работает в локальной сети, у журнала один владелец, а список задач
+читается по одной задаче за запрос. Возможные направления развития — развёртывание в тестовой сети Sepolia,
+несколько администраторов, сроки выполнения задач и индексатор событий для больших журналов.</p>
+
+<!-- ================= ИСТОЧНИКИ ================= -->
+<h1 class="center" id="refs">Список использованных источников</h1>
+<ol class="num">
+  <li>Документация Solidity [Электронный ресурс]. – URL: https://docs.soliditylang.org (дата обращения: 14.12.2026).</li>
+  <li>Документация Hardhat [Электронный ресурс]. – URL: https://hardhat.org/docs (дата обращения: 14.12.2026).</li>
+  <li>Документация Scaffold-ETH 2 [Электронный ресурс]. – URL: https://docs.scaffoldeth.io (дата обращения: 14.12.2026).</li>
+  <li>Документация wagmi [Электронный ресурс]. – URL: https://wagmi.sh (дата обращения: 14.12.2026).</li>
+  <li>Документация MetaMask [Электронный ресурс]. – URL: https://docs.metamask.io (дата обращения: 14.12.2026).</li>
+  <li>Репозиторий проекта task-journal-dapp [Электронный ресурс]. – URL: https://github.com/nikolaiii66/task-journal-dapp (дата обращения: 21.12.2026).</li>
+</ol>
+
+<!-- ================= ПРИЛОЖЕНИЯ ================= -->
+<h1 class="center" id="appA">Приложение А</h1>
+<p class="no-indent" style="text-align:center">Исходный код смарт-контракта TaskJournal.sol</p>
+<pre class="listing">{{CONTRACT}}</pre>
+
+<h1 class="center" id="appB">Приложение Б</h1>
+<p class="no-indent" style="text-align:center">Исходный код автоматических тестов TaskJournal.ts</p>
+<pre class="listing">{{TESTS}}</pre>
+
+</body>
+</html>
